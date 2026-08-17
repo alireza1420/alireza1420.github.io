@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Alireza Faghihi Moghaddam</title>
+<meta name="description" content="Selected technical projects by Alireza Faghihi Moghaddam: computer vision pipelines, RAG chatbots, distributed data engineering, reinforcement learning agents, and scalable ML infrastructure.">
+<link rel="canonical" href="https://alireza1420.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Alireza Faghihi Moghaddam">
+<meta property="og:description" content="Computer vision, RAG, distributed data engineering, and reinforcement learning projects.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Alireza Faghihi Moghaddam</a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section wrap">
+    <p class="eyebrow">Projects</p>
+    <h1>Selected projects</h1>
+    <p class="lede">Research code, pipelines, and systems — mostly built at Uppsala University, several
+    with industry partners. Where a repository is public, it is linked.</p>
+  </section>
+
+  <!-- ===================== VISION ===================== -->
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Computer vision</p>
+      <h2>Perception on structured imagery</h2>
+    </div>
+    <div class="grid grid-2">
+
+      <article class="card">
+        <p class="meta">2025 · Uppsala University</p>
+        <h3>YOLOv8 segmentation for robotic surgery (SAR-RARP50)</h3>
+        <p>End-to-end semantic segmentation workflow for the SAR-RARP50 robotic-surgery dataset: extracts
+        annotated frames from surgical AVI video, converts class-ID PNG masks into YOLO polygon labels,
+        fine-tunes a YOLOv8-nano segmentation model, evaluates on a held-out video, and renders
+        segmentation overlays across the full sequence.</p>
+        <ul class="tags card-foot">
+          <li class="tag">YOLOv8</li><li class="tag">segmentation</li><li class="tag">PyTorch</li><li class="tag">medical imaging</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">2026 · Solaredition</p>
+        <h3>Single-line diagram component detection</h3>
+        <p>Detection of electrical single-line-diagram components from scanned engineering drawings.
+        Benchmarks YOLOv8 against Faster R-CNN (79.9% mAP), then attacks the long tail of rare symbol
+        classes with focal loss and class-conditional diffusion-based synthesis. Manuscript under review.</p>
+        <ul class="tags card-foot">
+          <li class="tag">object detection</li><li class="tag">synthetic data</li><li class="tag">diffusion</li><li class="tag">class imbalance</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== LLM / RAG ===================== -->
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Language models</p>
+      <h2>Retrieval-grounded systems</h2>
+    </div>
+    <div class="grid grid-2">
+
+      <article class="card">
+        <p class="meta">2025 · Uppsala University</p>
+        <h3><a href="https://github.com/alireza1420/MatKompis" rel="noopener">Mat Kompis — RAG recipe assistant</a></h3>
+        <p>A chat-based recipe recommender grounded in real Swedish grocery data. Scraped ICA and Hemköp
+        with Puppeteer and Node.js, indexed the products, and built a LangChain RAG pipeline on Hugging
+        Face that suggests recipes against dietary preferences and nutrition constraints.</p>
+        <ul class="tags card-foot">
+          <li class="tag">LangChain</li><li class="tag">RAG</li><li class="tag">Puppeteer</li><li class="tag">Hugging Face</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">2026 · MatildaFoodTech</p>
+        <h3>GenAI food-article classification at scale</h3>
+        <p>Classification pipeline mapping over 200,000 food articles into hierarchical RISE taxonomy
+        paths for Norwegian and Swedish municipalities, combining vector search, embeddings, and
+        prompt-engineered workflows — with unit and integration testing and CI/CD-oriented delivery.</p>
+        <ul class="tags card-foot">
+          <li class="tag">embeddings</li><li class="tag">vector search</li><li class="tag">taxonomy</li><li class="tag">testing</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== SYSTEMS / DATA ===================== -->
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Data &amp; distributed systems</p>
+      <h2>Pipelines built to be re-run</h2>
+    </div>
+    <div class="grid grid-2">
+
+      <article class="card">
+        <p class="meta">2025 · Uppsala University</p>
+        <h3><a href="https://github.com/alireza1420/COVID19-Data-Analysis-with-Apache-Spark" rel="noopener">Healthcare data analytics pipeline</a></h3>
+        <p>Preprocessing, normalisation, and analysis of large-scale healthcare and vaccination data —
+        over seven million records — in Apache Spark. K-means clustering and association rule mining
+        surface regional patterns in COVID-19 outcomes, inside a reproducible preprocessing workflow.</p>
+        <ul class="tags card-foot">
+          <li class="tag">Apache Spark</li><li class="tag">clustering</li><li class="tag">7M records</li><li class="tag">data quality</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">2025 · Uppsala University</p>
+        <h3>Scalable ML model prediction pipeline</h3>
+        <p>A comparison service that takes a user-uploaded dataset and reports performance across
+        multiple machine-learning models. The comparison workflow itself is orchestrated through CI/CD
+        with Ansible, Docker Swarm, and Git, so a new benchmark is a push rather than a manual run.</p>
+        <ul class="tags card-foot">
+          <li class="tag">Ansible</li><li class="tag">Docker Swarm</li><li class="tag">CI/CD</li><li class="tag">AutoML</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">Uppsala University</p>
+        <h3><a href="https://github.com/alireza1420/Apache_pulsar_distributed_capitalizer" rel="noopener">Distributed stream processing with Apache Pulsar</a></h3>
+        <p>A stream-processing pipeline built on Apache Pulsar with separate producer, splitter, and
+        processor stages — a compact study in message-driven distribution, backpressure, and stage
+        isolation.</p>
+        <ul class="tags card-foot">
+          <li class="tag">Apache Pulsar</li><li class="tag">Python</li><li class="tag">streaming</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">2025 · Uppsala University</p>
+        <h3><a href="https://github.com/alireza1420/Datamining-UU" rel="noopener">Socioeconomic determinants of EU health outcomes</a></h3>
+        <p>Data-driven study of WHO and Eurostat data on the relationship between socioeconomic factors
+        and health status across EU countries. Clustering and association rule mining link lifestyle
+        habits to outcomes such as cardiovascular disease, with explicit outlier detection, scaling, and
+        anomaly handling across merged sources.</p>
+        <ul class="tags card-foot">
+          <li class="tag">data mining</li><li class="tag">association rules</li><li class="tag">clustering</li><li class="tag">WHO / Eurostat</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== RL & OTHER ===================== -->
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Reinforcement learning &amp; interactive systems</p>
+      <h2>Agents and interfaces</h2>
+    </div>
+    <div class="grid grid-2">
+
+      <article class="card">
+        <p class="meta">2025 · Uppsala University</p>
+        <h3>Deep Q-Network agent for Battle Painter</h3>
+        <p>A DQN agent implemented in PyTorch for an interactive multiplayer painting game, served
+        through a real-time WebSocket inference system for agent–server communication.</p>
+        <ul class="tags card-foot">
+          <li class="tag">DQN</li><li class="tag">PyTorch</li><li class="tag">WebSocket</li><li class="tag">real-time</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">Personal</p>
+        <h3><a href="https://github.com/alireza1420/3DIsland" rel="noopener">3D Island</a></h3>
+        <p>An immersive 3D interactive portfolio experiment built in JavaScript — an attempt at
+        presenting work beyond the constraints of a static page.</p>
+        <ul class="tags card-foot">
+          <li class="tag">JavaScript</li><li class="tag">WebGL</li><li class="tag">3D</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="meta">Uppsala University</p>
+        <h3><a href="https://github.com/alireza1420/stargazer-prediction-pipeline" rel="noopener">Stargazer prediction pipeline</a></h3>
+        <p>A machine-learning pipeline predicting GitHub repository star counts, used to evaluate and
+        compare several prediction techniques on the same task.</p>
+        <ul class="tags card-foot">
+          <li class="tag">regression</li><li class="tag">feature engineering</li><li class="tag">benchmarking</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <p class="mt-3"><a href="https://github.com/alireza1420" rel="noopener">More on GitHub →</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span data-year>2026</span> Alireza Faghihi Moghaddam</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+      <a href="https://github.com/alireza1420" rel="me noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
