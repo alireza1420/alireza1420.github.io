@@ -9,11 +9,11 @@ GitHub Pages serves it as-is.
 
 ```
 .
-├── index.html          Home — hero, research themes, selected work, news, contact
+├── index.html          Home — profile sidebar, selected publications, interests, news, contact
 ├── research.html       Research statement, publications, research experience, education
 ├── projects.html       Selected technical projects, grouped by area
 ├── teaching.html       Supervision (6 student projects) + teaching assistantships
-├── cv.html             Embedded PDF CV, skills, languages, referees
+├── cv.html             Academic background, skills, languages, CV on request
 ├── 404.html            Not-found page
 ├── robots.txt
 ├── sitemap.xml
@@ -36,8 +36,7 @@ attribute on the `.portrait` element in `index.html`.
 
 ## Updating the CV
 
-Replace `assets/cv/Alireza_Faghihi_Moghaddam_CV.pdf` with the new file, keeping the same
-filename. Every link on the site points at that path.
+Keep the CV page on-request until a public PDF has been reviewed for private contact details and third-party information. The existing repository PDF has not been edited or removed.
 
 ## Changing the accent color
 
@@ -72,8 +71,6 @@ Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ 
 
 ## Notes
 
-- Referee email addresses are intentionally **not** published — the CV page lists names and
-  affiliations with "contact details available on request". The uploaded PDF still contains
-  them; consider maintaining a public version of the CV with that section trimmed.
+- The CV page does not display referees or link directly to the existing PDF. The existing PDF remains in the repository and should be reviewed separately before enabling Pages.
 - Some projects have no repository link yet. Add the URL to the relevant `<h3>` in
   `projects.html` as `<h3><a href="...">Title</a></h3>` when the repo is public.
