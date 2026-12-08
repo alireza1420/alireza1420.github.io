@@ -25,6 +25,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="research.html" aria-current="page">Research</a>
+      <a href="research.html#publications">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="cv.html">CV</a>
@@ -46,72 +47,15 @@
     <h1>Research statement</h1>
 
     <div class="prose">
-      <blockquote>
-        <p>Benchmarks reward models on the head of the distribution. Deployed systems live in the tail.
-        My work is about closing that gap — with synthetic data where reality is imbalanced, with honest
-        evaluation where the signal is intermittent, and with infrastructure that lets a result be re-run
-        by someone who is not me.</p>
-      </blockquote>
+      <p class="lede">I study how machine learning systems behave when data is unevenly distributed, intermittent, or difficult to label.</p>
+      <p>I earned my MSc in Computer Science from Uppsala University. My work spans federated learning, time-series forecasting, and computer vision. Across these areas, I’m interested in evaluating where models fail and making experiments easy to reproduce.</p>
+      <p><a href="#publications">Jump to publications ↓</a></p>
 
-      <p>
-        I am a machine learning researcher finishing an MSc in Computer Science at Uppsala University.
-        My work sits at the intersection of applied deep learning and the systems engineering that makes
-        applied deep learning trustworthy. Across computer vision, time-series forecasting, and
-        retrieval-grounded language systems, I keep returning to the same underlying problem: models are
-        evaluated on data regimes that flatter them, and then deployed into regimes that do not.
-      </p>
-
-      <p>
-        Three concrete cases have shaped that view. In electrical single-line diagram recognition, the
-        component classes that matter operationally are precisely the ones that appear rarely in
-        collected drawings. In Swedish municipal food ordering, the majority of product–customer series
-        are intermittent, and a model tuned on the dense ones reports excellent aggregate error while
-        being useless where the business actually needs a forecast. In municipal support information for
-        families of children with neurodevelopmental disorders, the corpus is authoritative but
-        fragmented, and a fluent ungrounded answer is worse than no answer. In each case the interesting
-        research question is not "which architecture wins" but "what happens at the sparse end, and how
-        would we know?"
-      </p>
-
-      <p>
-        Methodologically, that pushes me toward three tools I use repeatedly: <strong>generative data
-        augmentation</strong> to manufacture the under-represented classes rather than reweight around
-        them; <strong>stratified, regime-aware evaluation</strong> so that performance on the tail is a
-        reported number rather than an averaged-away one; and <strong>reproducible pipelines</strong> —
-        containerised, orchestrated, version-controlled — so that an ablation is a command rather than a
-        weekend. The last of these is not a footnote. I taught distributed and federated machine learning
-        as a graduate teaching assistant, and my conviction that experimental infrastructure is a research
-        contribution in its own right comes directly from that experience.
-      </p>
-
-      <p>
-        For a PhD, I want to take this from applied projects to a sustained research programme: understanding
-        when generative augmentation genuinely adds information versus when it launders the training
-        distribution back into itself, and how to evaluate learning systems on structured data whose class
-        or temporal distribution is fundamentally long-tailed. I am particularly drawn to groups working on
-        computer vision for technical and scientific imagery, learning under distribution shift, and
-        distributed or federated learning systems.
-      </p>
-
-      <h2 id="vision">1 · Structure recognition in technical imagery</h2>
-      <p>
-        Engineering diagrams, schematics, and surgical video are not natural images. Their content follows
-        a grammar — symbols connect in legal ways, anatomy moves in constrained ways — and that structure is
-        exploitable prior information that generic detectors ignore.
-      </p>
-      <p>
-        My current work at Solaredition benchmarks YOLOv8 against Faster R-CNN for component-symbol detection
-        in single-line diagrams, reaching 79.9% mAP with YOLOv8. The more interesting result is the failure
-        mode: performance collapses on rare symbol classes. I am testing two responses — focal loss to
-        reshape the objective, and class-conditional diffusion models to synthesise the missing tail — which
-        is the core question of the manuscript currently under review. Related earlier work fine-tuned YOLOv8
-        for semantic segmentation on the SAR-RARP50 robotic-surgery dataset, building the full pipeline from
-        AVI frame extraction through class-ID mask conversion to overlay rendering on held-out video.
-      </p>
+      <h2 id="vision">1 · Computer vision for surgical video</h2>
+      <p>I fine-tuned a YOLOv8-nano model for semantic segmentation on the SAR-RARP50 robotic-surgery dataset. The project covered preparing frame and mask data, evaluating on held-out video, and rendering segmentation overlays for inspection.</p>
       <ul class="tags mt-2">
-        <li class="tag tag-accent">object detection</li><li class="tag">semantic segmentation</li>
-        <li class="tag">synthetic data</li><li class="tag">class imbalance</li>
-        <li class="tag">diffusion models</li><li class="tag">YOLOv8</li><li class="tag">Faster R-CNN</li>
+        <li class="tag tag-accent">semantic segmentation</li><li class="tag">surgical video</li>
+        <li class="tag">YOLOv8</li><li class="tag">PyTorch</li>
       </ul>
 
       <h2 id="forecasting">2 · Forecasting under intermittency</h2>
@@ -180,22 +124,28 @@
   </section>
 
   <!-- ===================== PUBLICATIONS ===================== -->
-  <section class="section wrap">
+  <section class="section wrap academic-anchor" id="publications">
     <div class="section-head">
       <p class="eyebrow">Publications</p>
-      <h2>Papers</h2>
+      <h2>Publications</h2>
+      <p>For more, see <a href="https://scholar.google.com/citations?user=ytJhwpUAAAAJ&amp;hl=en" rel="me">Google Scholar</a>.</p>
     </div>
     <ul class="entries">
       <li class="entry">
-        <div class="entry-when">Under review</div>
+        <div class="entry-when">2026</div>
         <div class="entry-body">
-          <p class="entry-title">Toward Single-Line Diagram Recognition Based on Digital Image Processing and Deep Vision Models<span class="badge">Under review</span></p>
-          <p class="entry-where">Faghihi Moghaddam, A.</p>
-          <ul>
-            <li>Synthetic data generation and a supervised learning approach for identifying single-line-diagram components in electrical engineering drawings.</li>
-            <li>Benchmarks YOLOv8 against Faster R-CNN; 79.9% overall mAP with YOLOv8.</li>
-            <li>Evaluates focal loss and class-conditional diffusion models as responses to dataset imbalance.</li>
-          </ul>
+          <p class="entry-title">Performance Evaluation of Federated Learning Algorithms under IID and Non-IID Data Distributions</p>
+          <p class="entry-where">Alireza Faghihi Moghaddam · IEEE ICUIS 2026</p>
+          <p>Benchmarks six federated learning methods under different levels of label skew and compares the results with FedAvg.</p>
+          <p><a href="https://www.linkedin.com/posts/alireza-faghihi-moghaddam_federatedlearning-machinelearning-artificialintelligence-activity-7512609984497774593-bRqZ">Author announcement</a></p>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="entry-when">2025</div>
+        <div class="entry-body">
+          <p class="entry-title"><a href="https://doi.org/10.5121/csit.2025.151706">Stream Processing in Decentralized Architectures: Challenges and Adaptive Solutions Across Cloud, Fog, and Edge</a></p>
+          <p class="entry-where">Alireza Faghihi Moghaddam · Computer Science &amp; Information Technology</p>
+          <p>A survey of how cloud, fog, and edge architectures handle latency, scalability, and distributed data processing.</p>
         </div>
       </li>
       <li class="entry">
@@ -219,17 +169,6 @@
       <h2>Research experience</h2>
     </div>
     <ul class="entries">
-      <li class="entry">
-        <div class="entry-when">May 2026 — present</div>
-        <div class="entry-body">
-          <p class="entry-title">Machine Learning Researcher</p>
-          <p class="entry-where">Solaredition <em>— Remote, Norway</em></p>
-          <ul>
-            <li>Studying component-symbol detection by benchmarking YOLOv8 and Faster R-CNN, reaching 79.9% overall mAP with YOLOv8.</li>
-            <li>Testing focal loss and class-conditional diffusion models to address dataset imbalance and the limitations identified in the original study.</li>
-          </ul>
-        </div>
-      </li>
       <li class="entry">
         <div class="entry-when">Jan — Apr 2026</div>
         <div class="entry-body">
@@ -268,7 +207,7 @@
           <p class="entry-title">MSc, Computer Science</p>
           <p class="entry-where">Uppsala University, Ångströmlaboratoriet <em>— Uppsala, Sweden</em></p>
           <ul>
-            <li><strong>Thesis:</strong> Dynamic Demand Forecasting for Food Products Using Time-Dependent Order Patterns.</li>
+            <li><strong>Thesis:</strong> Dynamic Time Series Forecasting for Food Supply Chain Using Time-Dependent Order Patterns.</li>
             <li><strong>Coursework:</strong> Linear Algebra, Statistical Machine Learning, Data Mining, Data Engineering I &amp; II, Large Language Models, Secure Computer Systems.</li>
           </ul>
         </div>
@@ -288,7 +227,7 @@
   </section>
 
   <section class="section-tight wrap">
-    <p><a href="assets/cv/Alireza_Faghihi_Moghaddam_CV.pdf">Download the full CV (PDF) →</a></p>
+    <p><a href="cv.html">View the academic CV →</a></p>
   </section>
 
 </main>
@@ -298,6 +237,7 @@
     <span>© <span data-year>2026</span> Alireza Faghihi Moghaddam</span>
     <nav class="footer-links" aria-label="Footer">
       <a href="research.html">Research</a>
+      <a href="research.html#publications">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="cv.html">CV</a>
